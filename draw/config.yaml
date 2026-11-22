@@ -99,6 +99,7 @@ parse_config:
     # Hold-taps on the right thumbs: tap / hold (/ 2× tap-dance)
     "&sft_sq RSHIFT 0": { t: "/", s: "?", left: "\\", h: Shift }
     "&ralt_words RALT 0": { t: Caps, s: "2× Num", h: AltGr }
+    "&quote_grave 0 0": { t: "'", s: '"', h: "`" }
 
   trans_legend: { "t": "", "type": "trans" }
 

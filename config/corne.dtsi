@@ -98,6 +98,16 @@
             tapping-term-ms = <200>;
             bindings = <&kp>, <&td_cw_nw>;
         };
+        // Quote combo: tap keeps the quotes morph (' / Shift " / Alt `),
+        // hold types a plain ` without needing Alt.
+        quote_grave: QuoteOrGrave {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&grave_plain>, <&quotes>;
+        };
     };
 };
 
@@ -273,6 +283,14 @@
 
 / {
   macros {
+    // Dead key on macOS DE: ` then Space emits the bare grave.
+    grave_plain: grave_macro_plain {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <10>;
+      tap-ms = <10>;
+      bindings = <&macro_tap &kp DE_GRAVE &kp SPACE>;
+    };
     grave_lalt: grave_macro_lalt {
       compatible = "zmk,behavior-macro";
       #binding-cells = <0>;
@@ -354,6 +372,8 @@
         combo_caret {
             timeout-ms = <50>;
             key-positions = <RB0 RB1>;
+            // 22.11.2026: reiner DE_CARET (0x35) = Dead-Key ^ – kombinierbar mit
+            // dem nächsten Buchstaben (ê), Leertaste ergibt das literale ^.
             bindings = <&kp DE_CARET>;
             require-prior-idle-ms = <150>;
             layers = <0 1>;
@@ -382,7 +402,7 @@
         combo_quote {
             timeout-ms = <50>;
             key-positions = <RM2 RB2>;
-            bindings = <&quotes>;
+            bindings = <&quote_grave 0 0>;
             require-prior-idle-ms = <150>;
             layers = <0 1>;
         };
