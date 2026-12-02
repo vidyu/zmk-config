@@ -115,12 +115,32 @@
 / {
   behaviors {
     // Left Alt (held D) turns /? into \|. The morph masks LALT, so macOS sees
-    // no Option - same pattern as the umlauts.
+    // no Option - same pattern as the umlauts. The pipe goes through
+    // pipe_lalt, which really releases LALT: masking alone still leaks a left
+    // Option to Rex (option-as-alt = left), which then sends ^[7.
     sq_bsl: SlashOrBackslash {
       compatible = "zmk,behavior-mod-morph";
       #binding-cells = <0>;
-      bindings = <&sq>, <&bsl>;
+      bindings = <&sq>, <&bsl_lalt>;
       mods = <(MOD_LALT)>;
+    };
+    bsl_lalt: BackslashPipeLalt {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&kp DE_BSLH>, <&pipe_lalt>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
+    };
+    pipe_lalt: pipe_macro_lalt {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      wait-ms = <10>;
+      tap-ms = <10>;
+      // Macros run after the morph, so its shift mask is gone: release the
+      // Space-thumb LSHIFT too, or RA(7) turns into \.
+      bindings
+        = <&macro_release &kp LALT &kp LSHIFT>
+        , <&macro_tap &kp DE_PIPE>
+        , <&macro_press &kp LALT &kp LSHIFT>;
     };
     sq: SlashQuestion {
       compatible = "zmk,behavior-mod-morph";
