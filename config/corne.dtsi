@@ -90,13 +90,13 @@
             quick-tap-ms = <175>;
             bindings = <&mo>, <&bspcdel>;
         };
-        // RALT on hold, decided like the home-row mods; tap goes to td_cw_nw.
-        ralt_words: RaltWords {
+        // First tap-dance binding of ralt_words: RALT on hold, Caps Word on tap.
+        ralt_cw: RaltCapsWord {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <200>;
-            bindings = <&kp>, <&td_cw_nw>;
+            bindings = <&kp>, <&caps_word>;
         };
         // Quote combo: tap keeps the quotes morph (' / Shift " / Alt `),
         // hold types a plain ` without needing Alt.
@@ -291,12 +291,13 @@
       tapping-term-ms = <200>;
       bindings = <&mo 2>, <&kp RALT>;
     };
-    // Tap of ralt_words: 1× = Caps Word, 2× = Num Word (NUMBER).
-    td_cw_nw: TapDanceCapsNumWord {
+    // Tap dance outside, hold-tap inside, so the timer starts on the first
+    // press: 1× = Caps Word (hold: RALT), 2× = Num Word (NUMBER).
+    ralt_words: TapDanceRaltCapsNumWord {
       compatible = "zmk,behavior-tap-dance";
       #binding-cells = <0>;
       tapping-term-ms = <200>;
-      bindings = <&caps_word>, <&num_word 1>;
+      bindings = <&ralt_cw RALT 0>, <&num_word 1>;
     };
   };
 };
@@ -480,7 +481,7 @@
                 &kp DE_Q,      &kp DE_W, &kp DE_E,        &kp DE_R,       &kp DE_T,       &kp C_PP,     &kp EMOJI,    &kp DE_Z, &u_umlaut,       &kp DE_I,       &o_umlaut,       &kp DE_P,
                 &hy_a HYPER 0, &hm_s,    &hml LALT DE_D,  &hml LGUI DE_F, &kp DE_G,       &kp C_VOL_DN, &kp C_VOL_UP, &kp DE_H, &hmr RGUI DE_J,  &hmr LALT DE_K, &hmr RCTRL DE_L, &hy_plus HYPER 0,
                 &kp DE_Y,      &kp DE_X, &kp DE_C,        &kp DE_V,       &kp DE_B,                                   &kp DE_N, &kp DE_M,        &kp DE_COMMA,   &kp DE_DOT,      &kp DE_MINUS,
-                                         &lt 2 TAB,       &lt 1 ESC,      &hmt LSHIFT SPACE,                          &sft_sq RSHIFT 0, &lt_bspc 1 0,  &ralt_words RALT 0
+                                         &lt 2 TAB,       &lt 1 ESC,      &hmt LSHIFT SPACE,                          &sft_sq RSHIFT 0, &lt_bspc 1 0,  &ralt_words
             )>;
         };
 
